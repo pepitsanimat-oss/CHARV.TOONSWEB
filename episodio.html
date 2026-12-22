@@ -22,7 +22,7 @@
         min-height: 100vh;
     }
 
-    /* Cabecera superior estilo Marca Toons con tu paleta */
+    /* Cabecera superior estilo Marca Toons con paleta CHARV TOONS */
     .site-header {
         background: linear-gradient(180deg, #9f1111 0%, #610707 100%);
         border-bottom: 4px solid #c79210;
@@ -257,6 +257,7 @@
         display: none;
     }
 
+    #ruffleBox,
     ruffle-embed {
         width: 100%;
         height: 100%;
@@ -606,7 +607,7 @@
                         <img src="Episode1imag.png" alt="El comienzo papu :v" class="teaser-bg" onerror="this.style.display='none'">
                         <button type="button" class="play-btn">▶ VER EPISODIO</button>
                     </div>
-                    <div id="ruffleBox" style="width:100%; height:100%;"></div>
+                    <div id="ruffleBox"></div>
                 </div>
 
                 <div class="player-controls-strip">
@@ -673,6 +674,7 @@
 
         let currentSort = "todos";
         let replyTarget = null;
+        let rufflePlayer = null;
 
         let voteState = JSON.parse(localStorage.getItem(VOTE_KEY)) || {
             likes: 0,
@@ -682,14 +684,54 @@
 
         let comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-        function playSwf() {
-            document.getElementById("teaserOverlay").classList.add("hidden");
+        async function playSwf() {
+            const overlay = document.getElementById("teaserOverlay");
             const box = document.getElementById("ruffleBox");
-            box.innerHTML = `<ruffle-embed src="${CURRENT_SWF}" width="100%" height="100%" allowfullscreen="true"></ruffle-embed>`;
+            overlay.classList.add("hidden");
+
+            box.innerHTML = `<div style="color:#ffd41d;font-size:13px;padding:18px;text-align:center;">Cargando Ruffle y ${CURRENT_SWF}...</div>`;
+
+            try {
+                const ruffleApi = window.RufflePlayer && window.RufflePlayer.newest
+                    ? window.RufflePlayer.newest()
+                    : null;
+
+                if (!ruffleApi) {
+                    throw new Error("Ruffle no cargó desde el CDN (revisa tu conexión a internet).");
+                }
+
+                const player = ruffleApi.createPlayer();
+                player.style.width = "100%";
+                player.style.height = "100%";
+                player.style.display = "block";
+
+                box.innerHTML = "";
+                box.appendChild(player);
+                rufflePlayer = player;
+
+                await player.load({
+                    url: CURRENT_SWF,
+                    allowScriptAccess: false,
+                    autoplay: "on"
+                });
+            } catch (err) {
+                const isFileProtocol = window.location.protocol === "file:";
+                box.innerHTML = `
+                    <div style="color:#ffe866;font-size:13px;padding:20px;text-align:center;line-height:1.5;">
+                        <strong>No se pudo reproducir ${CURRENT_SWF}</strong><br>
+                        ${isFileProtocol
+                            ? "Estás abriendo el HTML con <code>file://</code>. Súbelo a <strong>GitHub Pages</strong> o pruébalo con un servidor local (por ejemplo Live Server en VS Code / Dreamweaver)."
+                            : "Revisa que <code>Hectorsebastian.swf</code> esté en la misma carpeta que <code>episodio.html</code> y que el nombre coincida en mayúsculas/minúsculas."
+                        }
+                        <div style="margin-top:10px;color:#9cb6d4;font-size:11px;">${escapeHtml(err.message || "")}</div>
+                    </div>
+                `;
+            }
         }
 
         function resetTeaser() {
             document.getElementById("ruffleBox").innerHTML = "";
+            rufflePlayer = null;
             document.getElementById("teaserOverlay").classList.remove("hidden");
         }
 
@@ -776,7 +818,7 @@
         }
 
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({
+            return String(str).replace(/[&<>"']/g, m => ({
                 "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
             }[m]));
         }
