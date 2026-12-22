@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear cuenta | CHARV TOONS</title>
+<script src="auth.js"></script>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background-color: #091526; color: #eef4fb; min-height: 100vh; }
+
+    .top-bar {
+        background: linear-gradient(180deg, #a81212 0%, #6b0808 100%);
+        border-bottom: 3px solid #2c0303;
+        padding: 6px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .top-bar .links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .top-bar a { color: #fff; text-decoration: none; font-weight: bold; font-size: 13px; }
+    .top-bar a:hover { color: #ffd41d; }
+    .top-bar-logo { height: 32px; width: auto; display: block; }
+
+    .auth-slot { display: flex; gap: 8px; }
+    .auth-btn { background: #102442; color: #ffd41d !important; border: 2px solid #c79210; padding: 4px 10px; font-size: 12px; }
+    .auth-btn.alt { background: #8b6306; color: #fff !important; }
+    .auth-profile-chip { display: inline-flex; align-items: center; gap: 8px; background: #102442; border: 2px solid #ffd41d; padding: 3px 10px 3px 4px; border-radius: 20px; }
+    .auth-profile-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+    .wrap { max-width: 520px; margin: 36px auto; padding: 0 18px; }
+    .box {
+        background: linear-gradient(180deg, #163057 0%, #0d1d35 100%);
+        border: 3px solid #c79210;
+        box-shadow: 6px 6px 0 #050d1a;
+        padding: 24px;
+    }
+    h1 { font-family: "Comic Sans MS", Arial, sans-serif; color: #ffd41d; font-size: 26px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: bold; color: #ffe866; margin: 12px 0 5px; }
+    input[type="text"], input[type="password"], input[type="file"] {
+        width: 100%; padding: 9px 10px; background: #091526; color: #fff; border: 2px solid #8a6407; font-size: 14px;
+    }
+    .preview-row { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+    .preview-400 {
+        width: 120px; height: 120px; object-fit: cover; border: 3px solid #ffd41d; background: #000;
+    }
+    .hint { font-size: 12px; color: #b8cde3; line-height: 1.4; }
+    .submit-btn {
+        margin-top: 18px; width: 100%; background: #b81212; color: #ffe866;
+        border: 2px solid #ffd41d; padding: 11px; font-size: 15px; font-weight: bold; cursor: pointer;
+    }
+    .submit-btn:hover { background: #d41818; }
+    .msg-err { margin-top: 12px; background: #6b0808; border: 2px solid #ff6b6b; padding: 10px; font-size: 13px; display: none; }
+    .footer-link { margin-top: 14px; text-align: center; font-size: 13px; }
+    .footer-link a { color: #ffd41d; }
+</style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="links">
+            <a href="index.html"><img src="CHARVLOGO.png" alt="CHARV TOONS" class="top-bar-logo" onerror="this.style.display='none'"></a>
+            <a href="index.html">Inicio</a>
+            <a href="episodio.html">Episodios</a>
+            <a href="protas.html">Protagonistas</a>
+            <a href="archivos-episodios.html">Archivo</a>
+            <a href="info.html">¿Qué es Charv Toons?</a>
+        </div>
+        <div id="authHeaderSlot"></div>
+    </div>
+
+    <main class="wrap">
+        <section class="box">
+            <h1>Crear cuenta</h1>
+            <form id="registerForm">
+                <label for="username">Nombre de usuario</label>
+                <input type="text" id="username" placeholder="Ej: Hector Patricio" required>
+
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" placeholder="Mínimo 3 caracteres" required>
+
+                <label for="avatarFile">Foto de perfil (opcional)</label>
+                <input type="file" id="avatarFile" accept="image/*">
+
+                <div class="preview-row">
+                    <img id="avatarPreview" src="sinfoto.png" alt="Vista previa 400x400" class="preview-400" onerror="this.src='sinfoto.png'">
+                    <p class="hint">Cualquier tamaño funciona: se ajusta automáticamente a <strong>400×400</strong>. Si no subes foto, se usará <strong>sinfoto.png</strong>.</p>
+                </div>
+
+                <div id="errBox" class="msg-err"></div>
+                <button type="submit" class="submit-btn">Crear cuenta</button>
+            </form>
+            <div class="footer-link">
+                ¿Ya tienes cuenta? <a href="iniciarsesion.html">Inicia sesión aquí</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        CharvAuth.renderAuthSlot("authHeaderSlot");
+
+        let avatarData = CharvAuth.DEFAULT_AVATAR;
+
+        document.getElementById("avatarFile").addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            try {
+                avatarData = await CharvAuth.fileToSquare400(file);
+                document.getElementById("avatarPreview").src = avatarData;
+            } catch (err) {
+                alert(err.message);
+            }
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const errBox = document.getElementById("errBox");
+
+            const res = CharvAuth.createAccount({
+                username,
+                password,
+                avatarDataUrl: avatarData
+            });
+
+            if (!res.ok) {
+                errBox.textContent = res.error;
+                errBox.style.display = "block";
+                return;
+            }
+
+            window.location.href = "perfil.html";
+        });
+    </script>
+</body>
+</html>
