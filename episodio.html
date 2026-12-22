@@ -28,7 +28,7 @@
     }
 
     .header-inner {
-        max-width: 1120px;
+        max-width: 1150px;
         margin: 0 auto;
         padding: 10px 20px;
         display: flex;
@@ -103,7 +103,7 @@
     }
 
     .page-wrap {
-        max-width: 1120px;
+        max-width: 1150px;
         margin: 22px auto 48px auto;
         padding: 0 20px;
     }
@@ -174,9 +174,10 @@
 
     .player-grid {
         display: grid;
-        grid-template-columns: 1fr 270px;
+        grid-template-columns: 826px 1fr;
         gap: 18px;
         margin-bottom: 18px;
+        align-items: start;
     }
 
     .player-box {
@@ -200,8 +201,10 @@
 
     .screen-wrap {
         position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 10;
+        width: 800px;
+        height: 600px;
+        max-width: 100%;
+        margin: 0 auto;
         background: #000000;
         overflow: hidden;
         border: 3px solid #050d1a;
@@ -209,8 +212,9 @@
 
     .screen-wrap ruffle-embed,
     .screen-wrap ruffle-player {
-        width: 100% !important;
-        height: 100% !important;
+        width: 800px !important;
+        height: 600px !important;
+        max-width: 100% !important;
         display: block !important;
     }
 
@@ -505,7 +509,7 @@
         text-decoration: underline;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1160px) {
         .player-grid {
             grid-template-columns: 1fr;
         }
@@ -560,7 +564,7 @@
             <div class="player-box">
                 <div class="player-topbar">
                     <span>CHARV TOONS · Reproductor Ruffle (.SWF)</span>
-                    <span>OCTAVO A</span>
+                    <span>800×600 · OCTAVO A</span>
                 </div>
 
                 <div class="screen-wrap" id="screenWrap">
@@ -678,8 +682,9 @@
             }
 
             const player = ruffleApi.createPlayer();
-            player.style.width = "100%";
-            player.style.height = "100%";
+            player.style.width = "800px";
+            player.style.height = "600px";
+            player.style.maxWidth = "100%";
             player.style.display = "block";
 
             wrap.innerHTML = "";
