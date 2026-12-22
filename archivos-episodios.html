@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivo de Episodios | CHARV TOONS</title>
+
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #091526;
+        color: #eef4fb;
+        min-height: 100vh;
+    }
+
+    .site-header {
+        background: linear-gradient(180deg, #9f1111 0%, #610707 100%);
+        border-bottom: 4px solid #c79210;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .header-logo {
+        height: 46px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(2px 2px 0 #091526);
+    }
+
+    .sub-nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    .sub-nav a {
+        color: #ffe866;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .sub-nav a:hover { color: #ffffff; text-decoration: underline; }
+
+    .page-wrap {
+        max-width: 1120px;
+        margin: 24px auto 48px auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1fr 270px;
+        gap: 22px;
+        align-items: start;
+    }
+
+    .featured-box {
+        background: linear-gradient(180deg, #132847 0%, #0d1d35 100%);
+        border: 3px solid #c79210;
+        box-shadow: 5px 5px 0 #050d1a;
+        padding: 20px;
+        margin-bottom: 22px;
+    }
+
+    .featured-box h1 {
+        font-size: 32px;
+        color: #ffd41d;
+        text-shadow: 2px 2px 0 #050d1a;
+        margin-bottom: 14px;
+    }
+
+    .featured-grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 18px;
+        align-items: start;
+    }
+
+    .thumb-wrap {
+        display: block;
+        border: 3px solid #c79210;
+        background: #000;
+        overflow: hidden;
+    }
+
+    .thumb-wrap img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.2s ease;
+    }
+
+    .thumb-wrap:hover img { transform: scale(1.04); }
+
+    .meta-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #b8cde3;
+    }
+
+    .badge-num {
+        background: #b81212;
+        color: #ffe866;
+        font-weight: bold;
+        padding: 2px 7px;
+        font-size: 11px;
+        border: 1px solid #ffd41d;
+    }
+
+    .featured-text p {
+        font-size: 14px;
+        line-height: 1.55;
+        color: #dce8f5;
+        margin-bottom: 14px;
+    }
+
+    .watch-btn {
+        display: inline-block;
+        background: #b81212;
+        color: #ffe866;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 16px;
+        border: 2px solid #ffd41d;
+        font-size: 13px;
+    }
+
+    .watch-btn:hover { background: #d41818; }
+
+    /* Grilla inferior de episodios */
+    .episodes-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .ep-card {
+        background: linear-gradient(180deg, #132847 0%, #0d1d35 100%);
+        border: 2px solid #b5840c;
+        box-shadow: 4px 4px 0 #050d1a;
+        padding: 14px;
+    }
+
+    .ep-card h2 {
+        font-size: 18px;
+        color: #ffd41d;
+        margin-bottom: 8px;
+        border-bottom: 2px solid #8a6407;
+        padding-bottom: 4px;
+    }
+
+    .ep-card h2 a { color: inherit; text-decoration: none; }
+    .ep-card h2 a:hover { text-decoration: underline; }
+
+    .ep-mini-body {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 12px;
+        align-items: start;
+        font-size: 13px;
+        line-height: 1.45;
+        color: #dce8f5;
+    }
+
+    .ep-mini-body img {
+        width: 110px;
+        height: 82px;
+        object-fit: cover;
+        border: 2px solid #c79210;
+        background: #000;
+    }
+
+    .coming-box {
+        width: 110px;
+        height: 82px;
+        background: #583e03;
+        border: 2px dashed #ffd41d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+        color: #ffe866;
+        padding: 6px;
+    }
+
+    /* Columna derecha de etiquetas */
+    .tags-panel {
+        background: linear-gradient(180deg, #163057 0%, #0d1d35 100%);
+        border: 3px solid #c79210;
+        box-shadow: 5px 5px 0 #050d1a;
+        padding: 16px;
+    }
+
+    .tags-title {
+        background: #091526;
+        color: #ffd41d;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.8px;
+        padding: 6px 10px;
+        border-left: 4px solid #b81212;
+        margin-bottom: 14px;
+    }
+
+    .tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        align-items: baseline;
+        line-height: 1.3;
+    }
+
+    .tag-cloud a {
+        color: #eaf2fc;
+        text-decoration: none;
+    }
+
+    .tag-cloud a:hover { color: #ffd41d; text-decoration: underline; }
+    .tag-lg { font-size: 20px; font-weight: bold; }
+    .tag-md { font-size: 15px; font-weight: bold; color: #ffe866 !important; }
+    .tag-sm { font-size: 12px; color: #b8cde3 !important; }
+
+    @media (max-width: 920px) {
+        .page-wrap { grid-template-columns: 1fr; }
+        .featured-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+        .episodes-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html">
+                <img src="CHARVLOGO.png" alt="CHARV TOONS" class="header-logo" onerror="this.style.display='none'">
+            </a>
+            <nav class="sub-nav">
+                <a href="index.html">Inicio</a>
+                <a href="archivos-episodios.html">Archivo</a>
+                <a href="episodio.html">Último episodio</a>
+                <a href="protas.html">Conoce a los protas</a>
+                <a href="info.html">¿Qué es Charv Toons?</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <div>
+            <!-- Episodio destacado -->
+            <section class="featured-box">
+                <h1>Octavo A: El comienzo papu :v</h1>
+                <div class="featured-grid">
+                    <a href="episodio.html" class="thumb-wrap">
+                        <img src="Episode1imag.png" alt="El comienzo papu :v" onerror="this.style.display='none'">
+                    </a>
+                    <div class="featured-text">
+                        <div class="meta-row">
+                            <span class="badge-num">EP 1</span>
+                            <span>Temporada 1 · Estreno Jueves</span>
+                        </div>
+                        <p>
+                            Héctor arma lío en el colegio, Sebastián entra en pánico con su clásico grito y Benjamín intenta zafarse como presidente de curso. Entre persecuciones por los pasillos y el caos del Octavo A, arranca oficialmente CHARV TOONS.
+                        </p>
+                        <a href="episodio.html" class="watch-btn">▶ Ver episodio en Ruffle</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grilla inferior -->
+            <section class="episodes-grid">
+                <article class="ep-card">
+                    <h2><a href="episodio.html">La salida de las 12:00</a></h2>
+                    <div class="meta-row">
+                        <span class="badge-num">PRONTO</span>
+                        <span>Temporada 1</span>
+                    </div>
+                    <div class="ep-mini-body">
+                        <div class="coming-box">PRÓXIMAMENTE</div>
+                        <p>Un nuevo enredo en los pasillos del Octavo A cuando suena el timbre antes de tiempo.</p>
+                    </div>
+                </article>
+
+                <article class="ep-card">
+                    <h2><a href="episodio.html">Próximo estreno (Jueves)</a></h2>
+                    <div class="meta-row">
+                        <span class="badge-num">NUEVO</span>
+                        <span>Cada jueves</span>
+                    </div>
+                    <div class="ep-mini-body">
+                        <div class="coming-box">NUEVO<br>EPISODIO</div>
+                        <p>Episodio corto en Flash (1 a 2 minutos) directo a Ruffle. ¡Atento al estreno de la semana!</p>
+                    </div>
+                </article>
+            </section>
+        </div>
+
+        <!-- Barra lateral de etiquetas -->
+        <aside class="tags-panel">
+            <div class="tags-title">ETIQUETAS</div>
+            <div class="tag-cloud">
+                <a href="protas.html" class="tag-lg">Héctor</a>
+                <a href="episodio.html" class="tag-md">Octavo A</a>
+                <a href="protas.html" class="tag-lg">Sebastián</a>
+                <a href="protas.html" class="tag-md">Benjamín</a>
+                <a href="episodio.html" class="tag-sm">Flash</a>
+                <a href="episodio.html" class="tag-md">El comienzo papu :v</a>
+                <a href="info.html" class="tag-sm">Ruffle</a>
+                <a href="protas.html" class="tag-md">NicoGamer</a>
+                <a href="info.html" class="tag-sm">Temporada 1</a>
+                <a href="episodio.html" class="tag-lg">CHARV TOONS</a>
+                <a href="info.html" class="tag-sm">Jueves</a>
+                <a href="episodio.html" class="tag-sm">Pasillos</a>
+                <a href="info.html" class="tag-sm">Comedia</a>
+            </div>
+        </aside>
+    </main>
+
+</body>
+</html>

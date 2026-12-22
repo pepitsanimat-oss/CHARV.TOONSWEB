@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué es Charv Toons? | CHARV TOONS</title>
+
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #091526;
+        color: #eef4fb;
+        min-height: 100vh;
+    }
+
+    .site-header {
+        background: linear-gradient(180deg, #9f1111 0%, #610707 100%);
+        border-bottom: 4px solid #c79210;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .header-logo {
+        height: 46px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(2px 2px 0 #091526);
+    }
+
+    .sub-nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    .sub-nav a { color: #ffe866; text-decoration: none; font-weight: bold; }
+    .sub-nav a:hover { color: #ffffff; text-decoration: underline; }
+
+    .page-wrap {
+        max-width: 960px;
+        margin: 28px auto 48px auto;
+        padding: 0 20px;
+    }
+
+    .info-box {
+        background: linear-gradient(180deg, #163057 0%, #0d1d35 100%);
+        border: 3px solid #c79210;
+        box-shadow: 5px 5px 0 #050d1a;
+        padding: 26px;
+        margin-bottom: 22px;
+    }
+
+    .info-logo {
+        max-height: 110px;
+        width: auto;
+        display: block;
+        margin-bottom: 14px;
+        filter: drop-shadow(3px 3px 0 #091526);
+    }
+
+    .info-box h1 {
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 28px;
+        color: #ffd41d;
+        margin-bottom: 12px;
+    }
+
+    .info-box h2 {
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 20px;
+        color: #ffd41d;
+        border-bottom: 2px dashed #8a6407;
+        padding-bottom: 6px;
+        margin: 18px 0 10px 0;
+    }
+
+    .info-box p {
+        font-size: 15px;
+        line-height: 1.65;
+        color: #dce8f5;
+        margin-bottom: 12px;
+    }
+
+    .specs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .spec-card {
+        background: #091526;
+        border: 2px solid #8a6407;
+        padding: 14px;
+    }
+
+    .spec-card strong {
+        display: block;
+        color: #ffd41d;
+        font-size: 13px;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+    }
+
+    .spec-card span {
+        font-size: 13px;
+        color: #eaf2fc;
+    }
+
+    .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .cta-btn {
+        background: #b81212;
+        color: #ffe866;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 10px 18px;
+        border: 2px solid #ffd41d;
+        font-size: 14px;
+    }
+
+    .cta-btn.alt {
+        background: #8b6306;
+        color: #ffffff;
+    }
+
+    @media (max-width: 700px) {
+        .specs-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html">
+                <img src="CHARVLOGO.png" alt="CHARV TOONS" class="header-logo" onerror="this.style.display='none'">
+            </a>
+            <nav class="sub-nav">
+                <a href="index.html">Inicio</a>
+                <a href="archivos-episodios.html">Archivo</a>
+                <a href="episodio.html">Último episodio</a>
+                <a href="protas.html">Conoce a los protas</a>
+                <a href="info.html">¿Qué es Charv Toons?</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <section class="info-box">
+            <img src="CHARVLOGO.png" alt="CHARV TOONS" class="info-logo" onerror="this.style.display='none'">
+            <h1>¿Qué es CHARV TOONS?</h1>
+            <p>
+                <strong>CHARV TOONS</strong> es una webserie de comedia animada en <strong>Adobe Flash</strong> protagonizada por el curso <strong>Octavo A</strong>, inspirada en el estilo clásico de las caricaturas web de los años 2000 como <em>Marca Toons</em>.
+            </p>
+            <p>
+                Cada episodio dura entre 1 y 2 minutos y sigue las locuras, discusiones y persecuciones por los pasillos de <strong>Héctor</strong>, <strong>Sebastián</strong> y <strong>Benjamín</strong>.
+            </p>
+
+            <h2>Ficha rápida</h2>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <strong>Estreno</strong>
+                    <span>Nuevo episodio cada jueves</span>
+                </div>
+                <div class="spec-card">
+                    <strong>Formato</strong>
+                    <span>Animación Flash (.SWF) en 800×600</span>
+                </div>
+                <div class="spec-card">
+                    <strong>Reproductor</strong>
+                    <span>Emulado directo en la web con Ruffle</span>
+                </div>
+            </div>
+
+            <div class="cta-row">
+                <a href="episodio.html" class="cta-btn">▶ Ver Episodio 1: El comienzo papu :v</a>
+                <a href="archivos-episodios.html" class="cta-btn alt">Ir al Archivo</a>
+                <a href="protas.html" class="cta-btn alt">Conoce a los protas</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

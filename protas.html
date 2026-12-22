@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conoce a los protas | CHARV TOONS</title>
+
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #091526;
+        color: #eef4fb;
+        min-height: 100vh;
+    }
+
+    .site-header {
+        background: linear-gradient(180deg, #9f1111 0%, #610707 100%);
+        border-bottom: 4px solid #c79210;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .header-logo {
+        height: 46px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(2px 2px 0 #091526);
+    }
+
+    .sub-nav {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 13px;
+    }
+
+    .sub-nav a { color: #ffe866; text-decoration: none; font-weight: bold; }
+    .sub-nav a:hover { color: #ffffff; text-decoration: underline; }
+
+    .hero-banner {
+        background: linear-gradient(180deg, #c79210 0%, #8b6306 100%);
+        border-bottom: 6px solid #132847;
+        padding: 26px 20px;
+        text-align: center;
+    }
+
+    .hero-banner h1 {
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 32px;
+        color: #091526;
+        text-shadow: 2px 2px 0 #ffe866;
+        margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+        font-size: 15px;
+        color: #fff6d1;
+        text-shadow: 1px 1px 0 #091526;
+    }
+
+    .page-wrap {
+        max-width: 1120px;
+        margin: 28px auto 48px auto;
+        padding: 0 20px;
+    }
+
+    .protas-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .prota-card {
+        background: linear-gradient(180deg, #163057 0%, #0d1d35 100%);
+        border: 3px solid #c79210;
+        box-shadow: 5px 5px 0 #050d1a;
+        padding: 18px;
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 18px;
+        align-items: center;
+    }
+
+    .prota-img {
+        height: 200px;
+        background: radial-gradient(circle, rgba(255,212,29,0.22), rgba(9,21,38,0.85));
+        border: 2px solid #8a6407;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+        padding: 6px;
+    }
+
+    .prota-img img {
+        max-height: 186px;
+        max-width: 100%;
+        width: auto;
+        display: block;
+        filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.65));
+    }
+
+    .prota-info h2 {
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 24px;
+        color: #ffd41d;
+        margin-bottom: 6px;
+    }
+
+    .role-tag {
+        display: inline-block;
+        background: #b81212;
+        color: #ffe866;
+        font-size: 11px;
+        font-weight: bold;
+        padding: 3px 8px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .prota-info p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #dce8f5;
+    }
+
+    @media (max-width: 820px) {
+        .protas-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 500px) {
+        .prota-card { grid-template-columns: 1fr; text-align: center; }
+    }
+</style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html">
+                <img src="CHARVLOGO.png" alt="CHARV TOONS" class="header-logo" onerror="this.style.display='none'">
+            </a>
+            <nav class="sub-nav">
+                <a href="index.html">Inicio</a>
+                <a href="archivos-episodios.html">Archivo</a>
+                <a href="episodio.html">Último episodio</a>
+                <a href="protas.html">Conoce a los protas</a>
+                <a href="info.html">¿Qué es Charv Toons?</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <h1>Conoce a los protas</h1>
+        <p>El elenco de Octavo A en CHARV TOONS</p>
+    </section>
+
+    <main class="page-wrap">
+        <div class="protas-grid">
+
+            <article class="prota-card">
+                <div class="prota-img">
+                    <img src="hector.png" alt="Héctor" onerror="this.style.display='none'">
+                </div>
+                <div class="prota-info">
+                    <h2>Héctor</h2>
+                    <span class="role-tag">Protagonista · Impulsivo</span>
+                    <p>Hiperactivo e impulsivo, experto en meterse en líos por los pasillos del colegio. Siempre arranca el caos en cada episodio de Octavo A.</p>
+                </div>
+            </article>
+
+            <article class="prota-card">
+                <div class="prota-img">
+                    <img src="sebis_what.png" alt="Sebastián" onerror="this.style.display='none'">
+                </div>
+                <div class="prota-info">
+                    <h2>Sebastián</h2>
+                    <span class="role-tag">Protagonista · Inestable</span>
+                    <p>Sensible, nervioso y con mecha corta. Pasa de la calma al pánico o a la furia en segundos cuando algo sale mal en el curso.</p>
+                </div>
+            </article>
+
+            <article class="prota-card">
+                <div class="prota-img">
+                    <img src="benjamin.png" alt="Benjamín" onerror="this.style.display='none'">
+                </div>
+                <div class="prota-info">
+                    <h2>Benjamín</h2>
+                    <span class="role-tag">Presidente de curso</span>
+                    <p>El presidente de curso del Octavo A. Intenta mantener el orden (o al menos zafarse de los problemas) mientras Héctor y Sebastián arman el show.</p>
+                </div>
+            </article>
+
+            <article class="prota-card">
+                <div class="prota-img">
+                    <img src="Nicogamer.png" alt="NicoGamer" onerror="this.style.display='none'">
+                </div>
+                <div class="prota-info">
+                    <h2>NicoGamer</h2>
+                    <span class="role-tag">Personaje de Archivo</span>
+                    <p>Parte del universo CHARV TOONS y rostro de la sección de archivo y protas de la web.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+</body>
+</html>
