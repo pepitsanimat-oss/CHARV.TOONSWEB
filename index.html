@@ -7,6 +7,8 @@
 
 <!-- Emulador Ruffle para reproducir archivos .swf -->
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+<!-- Sistema de cuentas y sesión -->
+<script src="auth.js"></script>
 
 <style>
     * {
@@ -63,28 +65,51 @@
         filter: drop-shadow(1px 1px 0 #091526);
     }
 
-    .search-box {
+    /* Controles de cuenta en barra superior */
+    .auth-slot {
         display: flex;
-        gap: 4px;
+        align-items: center;
+        gap: 8px;
     }
 
-    .search-box input {
-        padding: 4px 8px;
-        border: 2px solid #222;
-        font-size: 12px;
-        width: 150px;
-        background: #fff;
-        color: #111;
-    }
-
-    .search-box button {
+    .auth-btn {
+        background: #102442;
+        color: #ffd41d !important;
+        border: 2px solid #c79210;
         padding: 4px 10px;
-        background-color: #102442;
-        color: #ffd41d;
-        border: 2px solid #050c17;
         font-size: 12px;
-        font-weight: bold;
-        cursor: pointer;
+        text-shadow: none !important;
+    }
+
+    .auth-btn.alt {
+        background: #8b6306;
+        color: #ffffff !important;
+    }
+
+    .auth-btn:hover {
+        background: #ffd41d;
+        color: #091526 !important;
+    }
+
+    .auth-profile-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #102442;
+        border: 2px solid #ffd41d;
+        padding: 3px 11px 3px 4px;
+        border-radius: 20px;
+        font-size: 12px;
+        color: #ffffff !important;
+        text-shadow: none !important;
+    }
+
+    .auth-profile-chip img {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid #ffd41d;
     }
 
     /* Escenario principal amarillo oscuro */
@@ -421,7 +446,7 @@
 
 <body>
 
-    <!-- Barra roja superior -->
+    <!-- Barra roja superior (sin buscador, con sistema de cuenta) -->
     <div class="top-bar">
         <div class="links">
             <a href="index.html" title="CHARV TOONS">
@@ -430,13 +455,10 @@
             <a href="index.html">Inicio</a>
             <a href="episodio.html">Episodios</a>
             <a href="protas.html">Protagonistas</a>
-            <a href="temporadas.html">Temporadas</a>
-            <a href="juegos.html">Juegos</a>
+            <a href="archivos-episodios.html">Archivo</a>
+            <a href="info.html">¿Qué es Charv Toons?</a>
         </div>
-        <form class="search-box" onsubmit="return false;">
-            <input type="text" placeholder="Buscar...">
-            <button type="submit">Buscar</button>
-        </form>
+        <div id="authHeaderSlot"></div>
     </div>
 
     <!-- Escenario principal -->
@@ -490,11 +512,11 @@
                     <h2>Anteriores episodios</h2>
                     <ul>
                         <li><a href="episodio.html">Episodio 1: El comienzo papu :v</a></li>
-                        <li><a href="episodio.html">La salida de las 12:00</a></li>
-                        <li><a href="episodio.html">Próximo estreno (Jueves)</a></li>
+                        <li><a href="archivos-episodios.html">La salida de las 12:00</a></li>
+                        <li><a href="archivos-episodios.html">Próximo estreno (Jueves)</a></li>
                     </ul>
                 </div>
-                <a href="episodio.html" class="more-link">+ ARCHIVO</a>
+                <a href="archivos-episodios.html" class="more-link">+ ARCHIVO</a>
             </div>
 
             <div class="card">
@@ -510,9 +532,9 @@
                 <div>
                     <h2>Temporadas y series</h2>
                     <ul>
-                        <li><a href="temporadas.html">1ª Temporada - Octavo A</a></li>
-                        <li><a href="temporadas.html">Especiales Flash</a></li>
-                        <li><a href="juegos.html">Minijuegos SWF</a></li>
+                        <li><a href="archivos-episodios.html">1ª Temporada - Octavo A</a></li>
+                        <li><a href="archivos-episodios.html">Especiales Flash</a></li>
+                        <li><a href="info.html">Minijuegos SWF</a></li>
                     </ul>
                 </div>
             </div>
@@ -527,6 +549,10 @@
 
         </div>
     </main>
+
+    <script>
+        CharvAuth.renderAuthSlot("authHeaderSlot");
+    </script>
 
 </body>
 </html>
