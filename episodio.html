@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Octavo A - El comienzo papu :v | CHARV TOONS</title>
 
-<!-- Emulador Ruffle para reproducir archivos .swf -->
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 
 <style>
@@ -22,7 +21,6 @@
         min-height: 100vh;
     }
 
-    /* Cabecera superior estilo Marca Toons con paleta CHARV TOONS */
     .site-header {
         background: linear-gradient(180deg, #9f1111 0%, #610707 100%);
         border-bottom: 4px solid #c79210;
@@ -104,14 +102,12 @@
         border: 2px solid #ffd41d;
     }
 
-    /* Contenedor principal */
     .page-wrap {
         max-width: 1120px;
         margin: 22px auto 48px auto;
         padding: 0 20px;
     }
 
-    /* Ficha del episodio */
     .episode-card {
         background: linear-gradient(180deg, #132847 0%, #0d1d35 100%);
         border: 3px solid #b5840c;
@@ -176,7 +172,6 @@
         border: 1px solid #ffd41d;
     }
 
-    /* Zona reproductor + columna lateral */
     .player-grid {
         display: grid;
         grid-template-columns: 1fr 270px;
@@ -212,56 +207,24 @@
         border: 3px solid #050d1a;
     }
 
-    .teaser-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 5;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        overflow: hidden;
+    .screen-wrap ruffle-embed,
+    .screen-wrap ruffle-player {
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
     }
 
-    .teaser-bg {
+    .ruffle-hint {
         position: absolute;
-        inset: -18px;
-        width: calc(100% + 36px);
-        height: calc(100% + 36px);
-        object-fit: cover;
-        filter: blur(10px) brightness(0.62) saturate(1.15);
-        transform: scale(1.08);
-        pointer-events: none;
-    }
-
-    .play-btn {
-        position: relative;
-        z-index: 2;
-        background: #b81212;
+        left: 10px;
+        bottom: 10px;
+        z-index: 10;
+        background: rgba(9, 21, 38, 0.88);
+        border: 1px solid #c79210;
         color: #ffe866;
-        border: 3px solid #091526;
-        box-shadow: 4px 4px 0 #091526;
-        padding: 12px 24px;
-        font-family: "Comic Sans MS", Arial, sans-serif;
-        font-size: 17px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    .play-btn:hover {
-        background: #d41818;
-    }
-
-    .teaser-overlay.hidden {
-        display: none;
-    }
-
-    #ruffleBox,
-    ruffle-embed {
-        width: 100%;
-        height: 100%;
-        display: block;
+        font-size: 11px;
+        padding: 4px 8px;
+        pointer-events: none;
     }
 
     .player-controls-strip {
@@ -282,7 +245,6 @@
         font-weight: bold;
     }
 
-    /* Columna lateral amarilla oscura */
     .side-panel {
         background: linear-gradient(180deg, #8b6306 0%, #583e03 100%);
         border: 3px solid #163057;
@@ -317,7 +279,6 @@
         text-decoration: underline;
     }
 
-    /* Barra Like / Dislike */
     .rating-bar {
         background: #112440;
         border: 2px solid #b5840c;
@@ -357,7 +318,6 @@
         border-color: #ff8a8a;
     }
 
-    /* Sección de comentarios estilo foro */
     .comments-section {
         background: #0e1e36;
         border: 3px solid #b5840c;
@@ -411,7 +371,6 @@
         background: #091526;
     }
 
-    /* Formulario nuevo comentario */
     .comment-form {
         background: #152c4d;
         border: 2px solid #8a6407;
@@ -461,7 +420,6 @@
         background: #d41818;
     }
 
-    /* Lista de comentarios */
     .comment-item {
         display: grid;
         grid-template-columns: 64px 1fr;
@@ -551,7 +509,6 @@
 
 <body>
 
-    <!-- Cabecera -->
     <header class="site-header">
         <div class="header-inner">
             <div class="header-left">
@@ -578,7 +535,6 @@
 
     <main class="page-wrap">
 
-        <!-- Ficha del episodio -->
         <section class="episode-card">
             <h1 id="epTitle">Octavo A - Episodio 1: El comienzo papu :v</h1>
             <p class="synopsis" id="epSynopsis">
@@ -594,7 +550,6 @@
             </div>
         </section>
 
-        <!-- Reproductor Ruffle + Barra lateral -->
         <section class="player-grid">
             <div class="player-box">
                 <div class="player-topbar">
@@ -602,17 +557,14 @@
                     <span>OCTAVO A</span>
                 </div>
 
-                <div class="screen-wrap">
-                    <div class="teaser-overlay" id="teaserOverlay" onclick="playSwf()">
-                        <img src="Episode1imag.png" alt="El comienzo papu :v" class="teaser-bg" onerror="this.style.display='none'">
-                        <button type="button" class="play-btn">▶ VER EPISODIO</button>
-                    </div>
-                    <div id="ruffleBox"></div>
+                <div class="screen-wrap" id="screenWrap">
+                    <ruffle-embed id="ruffleEmbed" src="Hectorsebastian.swf" width="100%" height="100%" allowfullscreen="true"></ruffle-embed>
+                    <div class="ruffle-hint" id="ruffleHint">Ruffle · Hectorsebastian.swf</div>
                 </div>
 
                 <div class="player-controls-strip">
                     <span class="ep-label">Ep. 1: El comienzo papu :v</span>
-                    <button type="button" class="vote-btn" onclick="resetTeaser()">Reiniciar portada</button>
+                    <button type="button" class="vote-btn" onclick="reloadSwf()">Recargar SWF</button>
                 </div>
             </div>
 
@@ -627,7 +579,6 @@
             </aside>
         </section>
 
-        <!-- Like / Dislike -->
         <section class="rating-bar">
             <div>
                 <strong>¿Te ha parecido interesante el episodio?</strong>
@@ -642,7 +593,6 @@
             </div>
         </section>
 
-        <!-- Comentarios -->
         <section class="comments-section" id="comentarios">
             <div class="comments-header">
                 <div class="comments-count"><span id="commentsTotal">0</span> comentarios</div>
@@ -674,7 +624,6 @@
 
         let currentSort = "todos";
         let replyTarget = null;
-        let rufflePlayer = null;
 
         let voteState = JSON.parse(localStorage.getItem(VOTE_KEY)) || {
             likes: 0,
@@ -684,55 +633,28 @@
 
         let comments = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-        async function playSwf() {
-            const overlay = document.getElementById("teaserOverlay");
-            const box = document.getElementById("ruffleBox");
-            overlay.classList.add("hidden");
-
-            box.innerHTML = `<div style="color:#ffd41d;font-size:13px;padding:18px;text-align:center;">Cargando Ruffle y ${CURRENT_SWF}...</div>`;
-
-            try {
-                const ruffleApi = window.RufflePlayer && window.RufflePlayer.newest
-                    ? window.RufflePlayer.newest()
-                    : null;
-
-                if (!ruffleApi) {
-                    throw new Error("Ruffle no cargó desde el CDN (revisa tu conexión a internet).");
-                }
-
-                const player = ruffleApi.createPlayer();
-                player.style.width = "100%";
-                player.style.height = "100%";
-                player.style.display = "block";
-
-                box.innerHTML = "";
-                box.appendChild(player);
-                rufflePlayer = player;
-
-                await player.load({
-                    url: CURRENT_SWF,
-                    allowScriptAccess: false,
-                    autoplay: "on"
-                });
-            } catch (err) {
-                const isFileProtocol = window.location.protocol === "file:";
-                box.innerHTML = `
-                    <div style="color:#ffe866;font-size:13px;padding:20px;text-align:center;line-height:1.5;">
-                        <strong>No se pudo reproducir ${CURRENT_SWF}</strong><br>
-                        ${isFileProtocol
-                            ? "Estás abriendo el HTML con <code>file://</code>. Súbelo a <strong>GitHub Pages</strong> o pruébalo con un servidor local (por ejemplo Live Server en VS Code / Dreamweaver)."
-                            : "Revisa que <code>Hectorsebastian.swf</code> esté en la misma carpeta que <code>episodio.html</code> y que el nombre coincida en mayúsculas/minúsculas."
-                        }
-                        <div style="margin-top:10px;color:#9cb6d4;font-size:11px;">${escapeHtml(err.message || "")}</div>
-                    </div>
-                `;
-            }
+        function reloadSwf() {
+            const wrap = document.getElementById("screenWrap");
+            wrap.innerHTML = `
+                <ruffle-embed id="ruffleEmbed" src="${CURRENT_SWF}" width="100%" height="100%" allowfullscreen="true"></ruffle-embed>
+                <div class="ruffle-hint" id="ruffleHint">Ruffle · ${CURRENT_SWF}</div>
+            `;
+            checkSwfFile();
         }
 
-        function resetTeaser() {
-            document.getElementById("ruffleBox").innerHTML = "";
-            rufflePlayer = null;
-            document.getElementById("teaserOverlay").classList.remove("hidden");
+        function checkSwfFile() {
+            const hint = document.getElementById("ruffleHint");
+            if (window.location.protocol === "file:") {
+                hint.textContent = "En file:// el navegador puede bloquear .swf; pruébalo en GitHub Pages o servidor local.";
+                return;
+            }
+            fetch(CURRENT_SWF, { method: "HEAD" })
+                .then(r => {
+                    if (!r.ok) hint.textContent = `No se encontró ${CURRENT_SWF} (${r.status}). Revisa mayúsculas/minúsculas.`;
+                })
+                .catch(() => {
+                    hint.textContent = `No se pudo verificar ${CURRENT_SWF}.`;
+                });
         }
 
         function copyLink() {
@@ -867,6 +789,7 @@
 
         renderVotes();
         renderComments();
+        checkSwfFile();
     </script>
 
 </body>
