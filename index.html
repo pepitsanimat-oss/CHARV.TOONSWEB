@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHARV TOONS - Octavo A</title>
+
+<!-- Emulador Ruffle para reproducir archivos .swf -->
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #091526;
+        color: #f4f4f4;
+        min-height: 100vh;
+    }
+
+    /* Barra superior roja estilo Marca Toons */
+    .top-bar {
+        background: linear-gradient(180deg, #a81212 0%, #6b0808 100%);
+        border-bottom: 3px solid #2c0303;
+        padding: 6px 22px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.55);
+    }
+
+    .top-bar .links {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .top-bar a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        text-shadow: 1px 1px 0 #000;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .top-bar a:hover {
+        color: #ffd41d;
+    }
+
+    .top-bar-logo {
+        height: 34px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(1px 1px 0 #091526);
+    }
+
+    .search-box {
+        display: flex;
+        gap: 4px;
+    }
+
+    .search-box input {
+        padding: 4px 8px;
+        border: 2px solid #222;
+        font-size: 12px;
+        width: 150px;
+        background: #fff;
+        color: #111;
+    }
+
+    .search-box button {
+        padding: 4px 10px;
+        background-color: #102442;
+        color: #ffd41d;
+        border: 2px solid #050c17;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* Escenario principal amarillo oscuro */
+    .hero-stage {
+        position: relative;
+        background:
+            radial-gradient(circle at 75% 45%, rgba(255, 224, 90, 0.22), transparent 55%),
+            linear-gradient(180deg, #c79210 0%, #8b6306 68%, #583e03 100%);
+        border-bottom: 8px solid #132847;
+        padding: 18px 20px 0 20px;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero-stage::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 46px;
+        background: linear-gradient(180deg, rgba(9, 21, 38, 0) 0%, rgba(9, 21, 38, 0.55) 100%);
+        pointer-events: none;
+    }
+
+    .stage-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 1220px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    /* Lado izquierdo: Logo grande + Personajes grandes */
+    .left-hero {
+        flex: 1.25;
+        min-width: 440px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .logo-area {
+        margin-bottom: 4px;
+    }
+
+    .charv-logo {
+        height: 178px;
+        max-width: 100%;
+        width: auto;
+        display: block;
+        transform: rotate(-2.5deg);
+        filter:
+            drop-shadow(4px 4px 0px #091526)
+            drop-shadow(-2px -2px 0px #091526)
+            drop-shadow(0px 9px 12px rgba(0, 0, 0, 0.6));
+        transition: transform 0.2s ease;
+    }
+
+    .charv-logo:hover {
+        transform: rotate(-1deg) scale(1.03);
+    }
+
+    .characters-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        min-height: 315px;
+    }
+
+    .characters-row img {
+        height: 345px;
+        max-width: 34%;
+        width: auto;
+        object-fit: contain;
+        object-position: bottom;
+        display: block;
+        filter: drop-shadow(5px 7px 7px rgba(0, 0, 0, 0.58));
+    }
+
+    /* Lado derecho: "Último" + Pantalla proyector con teaser desenfocado */
+    .right-hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 26px;
+        flex-wrap: wrap;
+    }
+
+    .ultimo-info {
+        width: 175px;
+        text-align: right;
+        color: #ffffff;
+        text-shadow: 2px 2px 0px #091526;
+    }
+
+    .ultimo-tag {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        color: #ffe866;
+        display: inline-block;
+        transform: rotate(-6deg);
+        margin-bottom: 6px;
+    }
+
+    .ultimo-info h3 {
+        font-size: 13px;
+        text-transform: uppercase;
+        color: #ffd41d;
+        margin-bottom: 4px;
+        letter-spacing: 0.5px;
+    }
+
+    .ultimo-info p {
+        font-size: 12px;
+        line-height: 1.35;
+        color: #fff6d1;
+    }
+
+    .projector-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .projector-bar {
+        width: 105%;
+        height: 12px;
+        background: linear-gradient(180deg, #555, #181818);
+        border: 2px solid #091526;
+        border-radius: 5px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.65);
+    }
+
+    .projector-screen {
+        width: 390px;
+        height: 250px;
+        background-color: #000000;
+        border: 8px solid #102442;
+        outline: 2px solid #050c17;
+        box-shadow: 0 12px 26px rgba(0,0,0,0.65);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .teaser-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        overflow: hidden;
+        background-color: #000000;
+    }
+
+    .teaser-bg {
+        position: absolute;
+        inset: -18px;
+        width: calc(100% + 36px);
+        height: calc(100% + 36px);
+        object-fit: cover;
+        filter: blur(10px) brightness(0.65) saturate(1.15);
+        transform: scale(1.08);
+        pointer-events: none;
+    }
+
+    .play-btn {
+        position: relative;
+        z-index: 2;
+        background: #b81212;
+        color: #ffe866;
+        border: 3px solid #091526;
+        box-shadow: 4px 4px 0 #091526;
+        padding: 10px 20px;
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: transform 0.12s ease;
+    }
+
+    .teaser-overlay:hover .play-btn {
+        transform: translate(-1px, -1px);
+        background: #d41818;
+    }
+
+    .projector-pull {
+        width: 14px;
+        height: 14px;
+        border: 2px solid #091526;
+        border-radius: 50%;
+        background: #c79210;
+        margin-top: 2px;
+    }
+
+    /* 4 Cajas inferiores sobre azul oscuro */
+    .content-section {
+        max-width: 1220px;
+        margin: 28px auto;
+        padding: 0 20px 44px 20px;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+    }
+
+    .card {
+        background: linear-gradient(180deg, #163057 0%, #0e203b 100%);
+        border: 3px solid #b5840c;
+        box-shadow: 5px 5px 0px #050d1a;
+        border-radius: 4px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.15s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+    .card h2 {
+        font-family: "Comic Sans MS", Arial, sans-serif;
+        font-size: 18px;
+        color: #ffd41d;
+        text-shadow: 1px 1px 0 #050d1a;
+        border-bottom: 2px dashed #8a6407;
+        padding-bottom: 6px;
+        margin-bottom: 12px;
+    }
+
+    .card ul {
+        list-style: none;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .card ul li a {
+        color: #eaf2fc;
+        text-decoration: none;
+        display: block;
+    }
+
+    .card ul li a:hover {
+        color: #ffd41d;
+        text-decoration: underline;
+    }
+
+    .card .more-link {
+        color: #ff4747;
+        font-weight: bold;
+        font-size: 12px;
+        text-decoration: none;
+        margin-top: 12px;
+        display: inline-block;
+        letter-spacing: 0.4px;
+    }
+
+    .card .more-link:hover {
+        color: #ff8585;
+        text-decoration: underline;
+    }
+
+    .card-img-box {
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    .card-img-box img {
+        max-height: 120px;
+        width: auto;
+        filter: drop-shadow(2px 4px 3px rgba(0,0,0,0.5));
+    }
+
+    .card p {
+        font-size: 13px;
+        line-height: 1.45;
+        color: #d6e4f0;
+    }
+
+    @media (max-width: 1080px) {
+        .left-hero {
+            min-width: 100%;
+        }
+        .right-hero {
+            width: 100%;
+            justify-content: flex-end;
+        }
+    }
+
+    @media (max-width: 980px) {
+        .cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .projector-screen {
+            width: 320px;
+            height: 205px;
+        }
+        .charv-logo {
+            height: 135px;
+        }
+        .characters-row {
+            min-height: 240px;
+        }
+        .characters-row img {
+            height: 260px;
+        }
+    }
+
+    @media (max-width: 620px) {
+        .cards-grid {
+            grid-template-columns: 1fr;
+        }
+        .ultimo-info {
+            text-align: left;
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <!-- Barra roja superior -->
+    <div class="top-bar">
+        <div class="links">
+            <a href="index.html" title="CHARV TOONS">
+                <img src="CHARVLOGO.png" alt="CHARVTOONS" class="top-bar-logo" onerror="this.style.display='none'">
+            </a>
+            <a href="index.html">Inicio</a>
+            <a href="episodio.html">Episodios</a>
+            <a href="protas.html">Protagonistas</a>
+            <a href="temporadas.html">Temporadas</a>
+            <a href="juegos.html">Juegos</a>
+        </div>
+        <form class="search-box" onsubmit="return false;">
+            <input type="text" placeholder="Buscar...">
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+
+    <!-- Escenario principal -->
+    <header class="hero-stage">
+        <div class="stage-inner">
+
+            <!-- Logo oficial + Personajes -->
+            <div class="left-hero">
+                <div class="logo-area">
+                    <a href="index.html">
+                        <img src="CHARVLOGO.png" alt="CHARV TOONS" class="charv-logo" onerror="this.style.display='none'">
+                    </a>
+                </div>
+
+                <div class="characters-row">
+                    <img src="hector.png" alt="Héctor" onerror="this.style.display='none'">
+                    <img src="sebis_what.png" alt="Sebastián" onerror="this.style.display='none'">
+                    <img src="benjamin.png" alt="Benjamín" onerror="this.style.display='none'">
+                </div>
+            </div>
+
+            <!-- Pantalla de nuevo episodio -> redirige a episodio.html -->
+            <div class="right-hero">
+                <div class="ultimo-info">
+                    <span class="ultimo-tag">Último ↘</span>
+                    <h3>OCTAVO A - EPISODIO 1</h3>
+                    <p>El comienzo papu :v · Nuevo episodio cada jueves.</p>
+                </div>
+
+                <div class="projector-wrapper">
+                    <div class="projector-bar"></div>
+                    <div class="projector-screen">
+                        <a href="episodio.html" class="teaser-overlay">
+                            <img src="Episode1imag.png" alt="El comienzo papu :v" class="teaser-bg" onerror="this.style.display='none'">
+                            <span class="play-btn">▶ Ver Episodio</span>
+                        </a>
+                    </div>
+                    <div class="projector-pull"></div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 4 Cajas Inferiores -->
+    <main class="content-section">
+        <div class="cards-grid">
+
+            <div class="card">
+                <div>
+                    <h2>Anteriores episodios</h2>
+                    <ul>
+                        <li><a href="episodio.html">Episodio 1: El comienzo papu :v</a></li>
+                        <li><a href="episodio.html">La salida de las 12:00</a></li>
+                        <li><a href="episodio.html">Próximo estreno (Jueves)</a></li>
+                    </ul>
+                </div>
+                <a href="episodio.html" class="more-link">+ ARCHIVO</a>
+            </div>
+
+            <div class="card">
+                <h2>Conoce a los protas</h2>
+                <p>Héctor, Sebastián y Benjamín del Octavo A.</p>
+                <div class="card-img-box">
+                    <img src="Nicogamer.png" alt="NicoGamer" onerror="this.style.display='none'">
+                </div>
+                <a href="protas.html" class="more-link">+ VER TODOS</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h2>Temporadas y series</h2>
+                    <ul>
+                        <li><a href="temporadas.html">1ª Temporada - Octavo A</a></li>
+                        <li><a href="temporadas.html">Especiales Flash</a></li>
+                        <li><a href="juegos.html">Minijuegos SWF</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h2>¿Qué es Charv Toons?</h2>
+                    <p>Webserie de comedia en Flash de 1 a 2 minutos, inspirada en el estilo clásico de Marca Toons. Estreno cada jueves.</p>
+                </div>
+                <a href="info.html" class="more-link">+ MÁS INFO</a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
